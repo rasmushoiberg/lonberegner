@@ -23,7 +23,7 @@ html,body{margin:0;background:var(--bg);color:var(--txt)}
 body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-.app{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
+.app{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
 header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.05rem;letter-spacing:-.01em;margin-right:auto}
 .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--em),var(--cy));display:grid;place-items:center;color:#03140d;font-weight:800;font-size:.95rem}
@@ -36,19 +36,19 @@ header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 [data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
 [data-theme=light] .sun{display:none}[data-theme=light] .moon{display:block}
 
-.layout{display:grid;gap:14px}
+.layout{display:grid;gap:16px}
 @media(min-width:960px){.layout{grid-template-columns:minmax(0,1fr) 420px;align-items:start;gap:18px}.side{grid-column:2;grid-row:1;position:sticky;top:14px}.controls{grid-column:1;grid-row:1}}
-.side,.controls{display:grid;gap:14px;min-width:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
-.card h2{margin:0 0 12px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.side,.controls{display:grid;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:none}
+.card h2{margin:0 0 16px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 
-.hero{background:var(--hero);position:relative;overflow:hidden;padding:20px 18px 18px}
-.hero::after{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--em) 22%,transparent),transparent 70%);pointer-events:none}
+.hero{background:var(--card);position:relative;overflow:hidden;padding:24px 20px 20px}
+.hero::after{display:none;content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--em) 22%,transparent),transparent 70%);pointer-events:none}
 .hero .lbl{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--em)}
 .net{font-size:clamp(2.9rem,12vw,4rem);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:6px 0 2px;transition:color .2s}
 .net small{font-size:.36em;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:6px}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;z-index:1}
-.pill{display:flex;flex-direction:column;gap:1px;padding:7px 11px;border-radius:12px;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line)}
+.pills{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;position:relative;z-index:1}
+.pill{display:flex;flex-direction:column;gap:2px}
 .pill span{font-size:.66rem;color:var(--mut);font-weight:600;letter-spacing:.04em}
 .pill b{font-size:.92rem;font-weight:700}
 .bar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:16px;background:var(--card2);gap:2px}
@@ -59,7 +59,7 @@ header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .c-base{background:var(--cy)}.c-ot{background:var(--vi)}.c-bon{background:var(--em)}.c-tax{background:var(--ro)}
 .err{display:none;margin-top:10px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--ro) 14%,transparent);color:var(--ro);font-size:.8rem;font-weight:600}
 
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
 .f{display:flex;flex-direction:column;gap:5px;min-width:0}
 .f>span,.rowlab{font-size:.76rem;font-weight:600;color:var(--mut)}
 .inp{display:flex;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:0 10px;transition:.18s}
@@ -68,7 +68,7 @@ header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .inp select{appearance:none}
 .inp em{font-style:normal;font-size:.78rem;color:var(--dim);font-weight:600;margin-left:6px}
 
-.brow{display:grid;gap:7px;margin-bottom:12px}
+.brow{display:grid;gap:8px;margin-bottom:16px}
 .brow:last-child{margin-bottom:0}
 .brow .top{display:flex;justify-content:space-between;align-items:baseline}
 .brow .top b{font-size:.9rem}
@@ -160,10 +160,7 @@ tr.net td:last-child{color:var(--em)}
       <div class="pills">
         <div class="pill"><span>Brutto</span><b id="gross">–</b></div>
         <div class="pill"><span>Skat + SSC</span><b id="ded">–</b></div>
-        <div class="pill"><span>Effektiv skat</span><b id="eff">–</b></div>
       </div>
-      <div class="bar" id="bar"><i class="c-base"></i><i class="c-ot"></i><i class="c-bon"></i><i class="c-tax"></i></div>
-      <div class="legend"><span><i class="c-base"></i>Grundløn</span><span><i class="c-ot"></i>Overarbejde</span><span><i class="c-bon"></i>Bonusser</span><span><i class="c-tax"></i>Skat + SSC</span></div>
       <div class="err" id="error">Tjek tallene</div>
     </section>
     <section class="card">
@@ -177,11 +174,9 @@ tr.net td:last-child{color:var(--em)}
       <h2>Timer</h2>
       <div class="grid2">
         <label class="f"><span>Overarbejde</span><div class="inp"><input id="overtime" inputmode="decimal" value="0"><em>t</em></div></label>
-        <label class="f"><span>Public holiday +10 €</span><div class="inp"><input id="ph" inputmode="decimal" value="0"><em>t</em></div></label>
-        <label class="f"><span>Ferie</span><div class="inp"><input id="leave" inputmode="decimal" value="0"><em>t</em></div></label>
-        <label class="f"><span>Fravær</span><div class="inp"><input id="unpaid" inputmode="decimal" value="0"><em>t</em></div></label>
-        <label class="f"><span>Cover</span><div class="inp"><input id="cover" inputmode="decimal" value="0"><em>t</em></div></label>
-        <label class="f"><span>Kontrakttimer</span><div class="inp"><input id="hours" inputmode="decimal" value="173,33"><em>t</em></div></label>
+        <label class="f"><span>Public holiday</span><div class="inp"><input id="ph" inputmode="decimal" value="0"><em>t</em></div></label>
+        <label class="f"><span>Paid leave</span><div class="inp"><input id="leave" inputmode="decimal" value="0"><em>t</em></div></label>
+        <label class="f"><span>Unpaid leave</span><div class="inp"><input id="unpaid" inputmode="decimal" value="0"><em>t</em></div></label>
       </div>
     </section>
 
@@ -191,28 +186,27 @@ tr.net td:last-child{color:var(--em)}
         <div class="top"><b>PA</b><span id="paAmt"></span></div>
         <div class="seg" id="paSeg" role="radiogroup" aria-label="PA">
           <button role="radio" data-v="0">Fra</button>
-          <button role="radio" data-v="1">PA 1<small>+1 €</small></button>
-          <button role="radio" data-v="2">PA 2<small>+2,5 €</small></button>
+          <button role="radio" data-v="1">1</button>
+          <button role="radio" data-v="2">2</button>
         </div>
       </div>
       <div class="brow">
         <div class="top"><b>SGC</b><span id="sgcAmt"></span></div>
         <div class="seg" id="sgcSeg" role="radiogroup" aria-label="SGC">
           <button role="radio" data-v="0">Fra</button>
-          <button role="radio" data-v="1">SGC 1<small>+1 €</small></button>
-          <button role="radio" data-v="2">SGC 2<small>+2,5 €</small></button>
+          <button role="radio" data-v="1">1</button>
+          <button role="radio" data-v="2">2</button>
         </div>
       </div>
       <div class="brow">
         <div class="togs">
-          <button class="tog" id="onecard" aria-pressed="false"><i></i>One-card <small>+1 € BJ</small></button>
-          <button class="tog" id="corp" aria-pressed="false"><i></i>Corporation <small>+1 € RO</small></button>
+          <button class="tog" id="onecard" aria-pressed="false"><i></i>One-card</button>
+          <button class="tog" id="corp" aria-pressed="false"><i></i>Corporation</button>
           <button class="tog" id="night" aria-pressed="true"><i></i>Natbonus</button>
-          <button class="tog" id="ottax" aria-pressed="true"><i></i>15 % OT-skat</button>
         </div>
       </div>
       <div class="brow">
-        <div class="top"><b>Commitment</b><span id="cmtAmt"></span></div>
+        <div class="top"><b>Commitment %</b><span id="cmtAmt"></span></div>
         <div class="cmt">
           <div class="qp" id="cmtQ">
             <button data-v="0">0 %</button><button data-v="10">10 %</button><button data-v="25">25 %</button><button data-v="50">50 %</button>
@@ -289,11 +283,16 @@ function mondays(year,month){let n=0;const days=new Date(Date.UTC(year,month,0))
 function weeklySsc(rate,H){const weeklyHours=round2(H*12/52);const weeklyBasic=weeklyHours*rate;let w=0,cat='';if(weeklyBasic>0){if(weeklyBasic<=229.44){w=22.94;cat='B'}else if(weeklyBasic<=559.30){w=round2(weeklyBasic*0.1);cat='C'}else{w=55.93;cat='D'}}return {weeklyHours,weeklyBasic,w,cat}}
 const levelRate=l=>l>=2?2.5:l===1?1:0;
 function calc(i){
-  const {rate,H,L,O,C,p,bj,cmt,pa,sgc,nightOn,oneCardOn,corpOn,status,otTax,expectedAnnual,weeks}=i;
+  const {rate,H,L,p,bj,cmt,pa,sgc,nightOn,oneCardOn,corpOn,status,otTax,expectedAnnual,weeks}=i;
   const U=Math.min(i.U,H);
   const paidBase=Math.max(H-U,0);
   const leaveHours=Math.min(L,paidBase);
   const workedBase=paidBase-leaveHours;
+  // Auto cover: the first U hours of entered overtime cover unpaid leave at 1.0x rate; the rest is overtime at 1.5x.
+  const Oin=Math.max(Number(i.O)||0,0);
+  const manual=i.autoCover===false;
+  const C=manual?(Number(i.C)||0):Math.min(U,Oin);
+  const O=manual?(Number(i.O)||0):Math.max(Oin-U,0);
   const workedNormal=workedBase+C;
   const base=workedBase*rate, leavePay=leaveHours*rate, cover=C*rate, ot=O*1.5*rate;
   const rt=workedNormal*p/100, xt=O*p/100, tables=rt+xt, bjH=tables*bj/100, roH=tables*(1-bj/100);
@@ -315,7 +314,7 @@ function calc(i){
   const fss=round2(Math.max(taxable*band.rate-band.sub/12,0));
   const sscMonth=round2(s.w*weeks);
   const net=round2(gross-fss-otTaxAmt-sscMonth);
-  return {paLevel,sgcLevel,paRate,sgcRate,ph,publicHoliday,U,otOk,leaveHours,paidBase,workedBase,workedNormal,base,leavePay,cover,ot,rt,xt,tables,bjH,roH,five,paB,sgcB,ocB,coB,cBase,cBonus,nightH,night,bonuses,gross,taxable,otTaxAmt,fss,band,ssc:s,sscMonth,net,eff:gross>0?(fss+otTaxAmt+sscMonth)/gross:0};
+  return {Oin,Oeff:O,C,paLevel,sgcLevel,paRate,sgcRate,ph,publicHoliday,U,otOk,leaveHours,paidBase,workedBase,workedNormal,base,leavePay,cover,ot,rt,xt,tables,bjH,roH,five,paB,sgcB,ocB,coB,cBase,cBonus,nightH,night,bonuses,gross,taxable,otTaxAmt,fss,band,ssc:s,sscMonth,net,eff:gross>0?(fss+otTaxAmt+sscMonth)/gross:0};
 }
 
 // ---------- state ----------
@@ -324,61 +323,55 @@ const on=id=>$(id).getAttribute('aria-pressed')==='true';
 const setOn=(id,v)=>$(id).setAttribute('aria-pressed',v?'true':'false');
 function setSeg(id,v){for(const b of $(id).querySelectorAll('button')){const sel=String(b.dataset.v)===String(v);b.setAttribute('aria-checked',sel);b.classList.toggle('on',sel&&String(v)!=='0'&&String(v)!=='off')}}
 for(const [id,key] of [['paSeg','paLevel'],['sgcSeg','sgcLevel']])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=Number(b.dataset.v);render()});
-for(const id of ['onecard','corp','night','ottax'])$(id).addEventListener('click',()=>{setOn(id,!on(id));render()});
+for(const id of ['onecard','corp','night'])$(id).addEventListener('click',()=>{setOn(id,!on(id));render()});
 $('cmtQ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('commitment').value=b.dataset.v;render()});
 for(const el of document.querySelectorAll('#tabCalc input, #tabCalc select'))el.addEventListener('input',render);
 
 MONTHS.forEach((m,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=m;if(i===10)o.selected=true;$('month').appendChild(o)});
 
 function setAll(v,w){
-  const t={rate:'8,002',hours:'173,33',leave:'0',unpaid:v.unpaid,cover:v.cover,overtime:v.overtime,share:v.share,blackjack:'75',commitment:'0',ph:'0',expected:'30000',year:'2026'};
+  const t={rate:'8,002',leave:'0',unpaid:v.unpaid,overtime:v.overtime,share:v.share,blackjack:'75',commitment:'0',ph:'0',expected:'30000',year:'2026'};
   for(const k in t)$(k).value=t[k];
   $('month').value='11';$('weeks').value=w;$('tax').value='single';
-  S.paLevel=2;S.sgcLevel=0;setOn('night',true);setOn('onecard',false);setOn('corp',false);setOn('ottax',true);render();
+  S.paLevel=2;S.sgcLevel=0;setOn('night',true);setOn('onecard',false);setOn('corp',false);render();
 }
-$('reset').addEventListener('click',()=>setAll({unpaid:'0',cover:'0',overtime:'0',share:'77,5'},''));
-$('payslip').addEventListener('click',()=>setAll({unpaid:'49,79',cover:'49,79',overtime:'51,217',share:'75,26'},'4'));
+$('reset').addEventListener('click',()=>setAll({unpaid:'0',overtime:'0',share:'77,5'},''));
+$('payslip').addEventListener('click',()=>setAll({unpaid:'49,79',overtime:'101,007',share:'75,26'},'4'));
 
 function row(name,amt,cls){return '<tr class="'+cls+'"><td>'+name+'</td><td>'+amt+'</td></tr>'}
 function render(){
   setSeg('paSeg',S.paLevel);setSeg('sgcSeg',S.sgcLevel);
-  const rate=parse($('rate').value),H=parse($('hours').value),l=parse($('leave').value),u=parse($('unpaid').value),cv=parse($('cover').value),o=parse($('overtime').value),p=parse($('share').value),bj=parse($('blackjack').value),cmt=parse($('commitment').value),ph=parse($('ph').value),expectedAnnual=parse($('expected').value);
+  const rate=parse($('rate').value),H=173.33,l=parse($('leave').value),u=parse($('unpaid').value),o=parse($('overtime').value),p=parse($('share').value),bj=parse($('blackjack').value),cmt=parse($('commitment').value),ph=parse($('ph').value),expectedAnnual=parse($('expected').value);
   const year=parse($('year').value),month=Number($('month').value),wt=$('weeks').value,wo=wt===''?NaN:Number(wt);
   const status=$('tax').value;
   for(const b of $('cmtQ').querySelectorAll('button'))b.setAttribute('aria-pressed',Number(b.dataset.v)===cmt);
-  const valid=[rate,H,l,u,cv,o,p,bj,cmt,expectedAnnual,ph].every(n=>Number.isFinite(n)&&n>=0)&&p<=100&&bj<=100&&rate>0&&H>0&&Number.isInteger(year)&&year>=2000&&year<=2100;
+  const valid=[rate,H,l,u,o,p,bj,cmt,expectedAnnual,ph].every(n=>Number.isFinite(n)&&n>=0)&&p<=100&&bj<=100&&rate>0&&H>0&&Number.isInteger(year)&&year>=2000&&year<=2100;
   $('error').style.display=valid?'none':'block';
   if(!valid){$('net').textContent='–';return}
   const weeks=wt===''?mondays(year,month):wo;
-  const c=calc({rate,H,L:l,U:u,C:cv,O:o,p,bj,cmt,paLevel:S.paLevel,sgcLevel:S.sgcLevel,nightOn:on('night'),oneCardOn:on('onecard'),corpOn:on('corp'),status,otTax:on('ottax'),expectedAnnual,weeks,ph});
+  const c=calc({rate,H,L:l,U:u,O:o,p,bj,cmt,paLevel:S.paLevel,sgcLevel:S.sgcLevel,nightOn:on('night'),oneCardOn:on('onecard'),corpOn:on('corp'),status,otTax:true,expectedAnnual,weeks,ph});
   $('net').innerHTML=nf(c.net)+' €<small>/ md</small>';
-  $('gross').textContent=eur(c.gross);$('ded').textContent=eur(c.fss+c.otTaxAmt+c.sscMonth);$('eff').textContent=pct(c.eff);
-  const grund=c.base+c.leavePay+c.cover, ded=c.fss+c.otTaxAmt+c.sscMonth, tot=Math.max(grund+c.ot+c.bonuses,c.gross,1);
-  const segs=[grund,c.ot,c.bonuses-0,0];
-  // bar: net shares of base/ot/bonus + deductions, scaled to gross (net may differ slightly from gross-ded by rounding)
-  const netShare=Math.max(c.gross-ded,0), k=c.gross>0?netShare/c.gross:0, src=grund+c.ot+c.bonuses||1;
-  const w=[grund/src*k,c.ot/src*k,c.bonuses/src*k,c.gross>0?ded/c.gross:0].map(x=>Math.max(0,x)*100);
-  [...$('bar').children].forEach((el,i)=>el.style.width=w[i]+'%');
-  $('paAmt').textContent=eur(c.paB);$('sgcAmt').textContent=eur(c.sgcB);$('cmtAmt').textContent=c.cBonus>0?'+'+eur(c.cBonus):'';
+  $('gross').textContent=eur(c.gross);$('ded').textContent=eur(c.fss+c.otTaxAmt+c.sscMonth);
+  $('paAmt').textContent=c.paB>0?eur(c.paB):'';$('sgcAmt').textContent=c.sgcB>0?eur(c.sgcB):'';$('cmtAmt').textContent=c.cBonus>0?'+'+eur(c.cBonus):'';
   const oc=on('onecard'),co=on('corp'),nt=on('night');
   const lvl=x=>x===2?' 2':x===1?' 1':'';
   let h='';
-  h+=row('Grundløn',eur(c.base),'');
-  if(c.leaveHours>0)h+=row('Ferie',eur(c.leavePay),'');
-  if(c.cover>0)h+=row('Cover',eur(c.cover),'');
-  h+=row('Overarbejde',eur(c.ot),c.ot>0?'':'off');
-  h+=row('Bordbonus 5 €',eur(c.five),'');
-  h+=row('PA'+lvl(c.paLevel),eur(c.paB),c.paLevel>0?'':'off');
-  h+=row('SGC'+lvl(c.sgcLevel),eur(c.sgcB),c.sgcLevel>0?'':'off');
-  h+=row('One-card',eur(c.ocB),oc?'':'off');
-  h+=row('Corporation',eur(c.coB),co?'':'off');
-  h+=row('Commitment'+(cmt>0?' '+nf(cmt,0)+' %':''),eur(c.cBonus),c.cBonus>0?'':'off');
-  h+=row('Natbonus',eur(c.night),nt?'':'off');
-  h+=row('Public holiday',eur(c.publicHoliday),c.ph>0?'':'off');
+  if(c.base>0)h+=row('Grundløn',eur(c.base),'');
+  if(c.leaveHours>0)h+=row('Paid leave',eur(c.leavePay),'');
+  if(c.cover>0)h+=row('Cover (auto)',eur(c.cover),'');
+  if(c.ot>0)h+=row('Overarbejde',eur(c.ot),'');
+  if(c.five>0)h+=row('Bordbonus 5 €',eur(c.five),'');
+  if(c.paB>0)h+=row('PA'+lvl(c.paLevel),eur(c.paB),'');
+  if(c.sgcB>0)h+=row('SGC'+lvl(c.sgcLevel),eur(c.sgcB),'');
+  if(c.ocB>0)h+=row('One-card',eur(c.ocB),'');
+  if(c.coB>0)h+=row('Corporation',eur(c.coB),'');
+  if(c.cBonus>0)h+=row('Commitment '+nf(cmt,0)+' %',eur(c.cBonus),'');
+  if(c.night>0)h+=row('Natbonus',eur(c.night),'');
+  if(c.publicHoliday>0)h+=row('Public holiday',eur(c.publicHoliday),'');
   h+=row('Brutto',eur(c.gross),'sep');
-  h+=row('FSS-skat','−'+eur(c.fss),'ded');
-  if(c.otTaxAmt>0||on('ottax'))h+=row('OT-skat 15 %','−'+eur(c.otTaxAmt),'ded'+(c.otTaxAmt>0?'':' off'));
-  h+=row('SSC ('+weeks+' uger)','−'+eur(c.sscMonth),'ded');
+  if(c.fss>0)h+=row('FSS-skat','−'+eur(c.fss),'ded');
+  if(c.otTaxAmt>0)h+=row('OT-skat 15 %','−'+eur(c.otTaxAmt),'ded');
+  if(c.sscMonth>0)h+=row('SSC ('+weeks+' uger)','−'+eur(c.sscMonth),'ded');
   h+=row('Netto',eur(c.net),'net');
   $('bd').innerHTML=h;
 }
